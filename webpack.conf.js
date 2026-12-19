@@ -1,19 +1,18 @@
-const webpack = require('webpack')
 const path = require('path')
 const fs = require('fs')
 const babelrc = JSON.parse(fs.readFileSync('./.babelrc', 'utf8'))
 
 module.exports = {
   module: {
-    loaders: [
+    rules: [
       {
         test: /\.((png)|(eot)|(woff)|(woff2)|(ttf)|(svg)|(gif))(\?v=\d+\.\d+\.\d+)?$/,
-        use: 'file-loader?name=/[hash].[ext]'
+        type: 'asset/resource'
       },
       {
         test: /\.js$/,
         use: [{
-          loader: 'babel-loader?compact=true',
+          loader: 'babel-loader',
           options: Object.assign(babelrc, {
             cacheDirectory: true
           })

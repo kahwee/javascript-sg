@@ -6,18 +6,19 @@ Historical Hugo/Gulp source for JavaScript.sg. Posts live in
 
 ## Local workflow
 
-The committed scripts require Hugo on PATH, Node, and Yarn:
+Use Node 26, Yarn Classic 1.22.22 and Hugo 0.20.7. Put Hugo on your PATH or set
+`HUGO_BINARY` to the executable path. The old binaries in `bin/` predate the theme.
 
 ```sh
-npm install
-npm start
+npm ci
+npm run lint
 npm run build
+node --test test/build.test.cjs
 ```
 
-`start` builds Hugo/CMS assets and serves `dist/` with BrowserSync. `build`
-also installs and builds the theme through Yarn. Both root npm and Yarn
-lockfiles are retained; this pass does not select or migrate the old toolchain.
+The build installs the theme from its frozen Yarn lockfile, compiles the stylesheet
+with Dart Sass, then uses Gulp 5 to build the Hugo site and copy CMS assets to
+`dist/`. Run `npm start` to preview the site with BrowserSync.
 
-These commands were checked against [package.json](package.json) and
-[gulpfile.js](gulpfile.js), but the historical dependencies were not installed
-or rebuilt on the current runtime.
+The theme uses Bulma 0.5 and Sass 1.x because its stylesheets rely on Sass
+`@import`. The smoke tests check the generated pages, CMS configuration and CSS.
